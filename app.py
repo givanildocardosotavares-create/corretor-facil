@@ -1,7 +1,12 @@
+# Ponto de entrada: mostra o menu principal e chama o menu de cada módulo.
+
 from clientes import menu_clientes
 from imoveis import menu_imoveis
 from relatorios import menu_relatorios
 from utils import ler_inteiro
+
+
+# Repete o menu principal até o usuário escolher sair.
 
 def main():
     while True:
@@ -23,5 +28,6 @@ def main():
             print("Até logo!")
             break
         else: print("Opção inválida.")
+
 
 main()
