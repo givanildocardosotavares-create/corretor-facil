@@ -1,4 +1,4 @@
-from utils import ler_texto, ler_inteiro, ler_valor, confirmar
+from utils import ler_texto, ler_inteiro, ler_valor, ler_telefone, confirmar
 from clientes import buscar_cliente_por_id
 
 imoveis = []
@@ -38,7 +38,7 @@ def mostrar_imovel(i):
 def cadastrar_imovel():
     global proximo_id
     print("\n--- Cadastrar imóvel ---")
-    dono = buscar_cliente_por_id(ler_inteiro("ID do proprietário: "))
+    dono = buscar_cliente_por_id(ler_telefone("Telefone do proprietário: "))
     if dono is None:
         print("Proprietário não encontrado. Cadastre o cliente primeiro.")
         return

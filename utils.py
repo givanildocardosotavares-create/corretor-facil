@@ -39,3 +39,13 @@ def ler_valor(mensagem):
 
 def confirmar(mensagem):
     return input(mensagem + " (s/n): ").strip().lower() == "s"
+
+# Lê um telefone com DDD e devolve só os dígitos (10 ou 11 dígitos).
+
+def ler_telefone(mensagem):
+    while True:
+        valor = input(mensagem).strip()
+        digitos = "".join(ch for ch in valor if ch.isdigit())
+        if len(digitos) in (10, 11):
+            return digitos
+        print("Telefone inválido. Digite DDD + número (10 ou 11 dígitos).")
