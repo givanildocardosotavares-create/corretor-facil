@@ -27,10 +27,12 @@ def escolher_tipo():
             return TIPOS[op - 1]
         print("Opção inválida.")
 
+
 # Imprime os dados de um cliente em uma linha (nome primeiro).
 
 def mostrar_cliente(c):
     print(f"{c['nome']} | Telefone (ID): {c['id']} | {c['email']} | {c['tipo']}")
+
 
 # Cadastra um cliente, recusando telefone (ID) repetido.
 
@@ -45,6 +47,7 @@ def cadastrar_cliente():
     tipo = escolher_tipo()
     clientes.append({"id": telefone, "nome": nome, "email": email, "tipo": tipo})
     print("Cliente cadastrado.")
+
 
 # Lista todos os clientes cadastrados.
 
