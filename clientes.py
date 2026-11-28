@@ -1,6 +1,7 @@
-# Módulo de clientes: CRUD. O telefone é o identificador (ID) do cliente.
+# Módulo de clientes: CRUD. O CPF é o identificador (ID) do cliente.
 
-from utils import ler_texto, ler_inteiro, ler_telefone, confirmar
+from utils import (ler_texto, ler_inteiro, ler_cpf, ler_email,
+                   formatar_cpf, confirmar)
 
 # Lista em memória que guarda os clientes.
 
@@ -8,7 +9,7 @@ clientes = []
 TIPOS = ["comprador", "locatário", "proprietário"]
 
 
-# Procura um cliente pelo ID (telefone); devolve None se não existir.
+# Procura um cliente pelo ID (CPF); devolve None se não existir.
 
 def buscar_cliente_por_id(id_cliente):
     for c in clientes:
@@ -31,21 +32,21 @@ def escolher_tipo():
 # Imprime os dados de um cliente em uma linha (nome primeiro).
 
 def mostrar_cliente(c):
-    print(f"{c['nome']} | Telefone (ID): {c['id']} | {c['email']} | {c['tipo']}")
+    print(f"{c['nome']} | CPF (ID): {formatar_cpf(c['id'])} | {c['email']} | {c['tipo']}")
 
 
-# Cadastra um cliente, recusando telefone (ID) repetido.
+# Cadastra um cliente, recusando CPF (ID) repetido.
 
 def cadastrar_cliente():
     print("\n--- Cadastrar cliente ---")
     nome = ler_texto("Nome: ")
-    telefone = ler_telefone("Telefone (será o ID): ")
-    if buscar_cliente_por_id(telefone) is not None:
-        print("Já existe cliente com esse telefone.")
+    cpf = ler_cpf("CPF (será o ID): ")
+    if buscar_cliente_por_id(cpf) is not None:
+        print("Já existe cliente com esse CPF.")
         return
-    email = ler_texto("E-mail: ")
+    email = ler_email("E-mail: ")
     tipo = escolher_tipo()
-    clientes.append({"id": telefone, "nome": nome, "email": email, "tipo": tipo})
+    clientes.append({"id": cpf, "nome": nome, "email": email, "tipo": tipo})
     print("Cliente cadastrado.")
 
 
@@ -60,10 +61,10 @@ def listar_clientes():
         mostrar_cliente(c)
 
 
-# Consulta um cliente pelo telefone (ID).
+# Consulta um cliente pelo CPF (ID).
 
 def consultar_cliente():
-    c = buscar_cliente_por_id(ler_telefone("Telefone do cliente (ID): "))
+    c = buscar_cliente_por_id(ler_cpf("CPF do cliente (ID): "))
     if c is None:
         print("Cliente não encontrado.")
     else:
@@ -73,13 +74,14 @@ def consultar_cliente():
 # Altera nome, e-mail e tipo; Enter mantém o valor atual. O ID não muda.
 
 def alterar_cliente():
-    c = buscar_cliente_por_id(ler_telefone("Telefone do cliente (ID): "))
+    c = buscar_cliente_por_id(ler_cpf("CPF do cliente (ID): "))
     if c is None:
         print("Cliente não encontrado.")
         return
     print("Enter mantém o valor atual.")
     c["nome"] = input(f"Nome [{c['nome']}]: ").strip() or c["nome"]
-    c["email"] = input(f"E-mail [{c['email']}]: ").strip() or c["email"]
+    if confirmar("Alterar o e-mail?"):
+        c["email"] = ler_email("Novo e-mail: ")
     if confirmar("Alterar o tipo?"):
         c["tipo"] = escolher_tipo()
     print("Cliente alterado.")
@@ -88,7 +90,7 @@ def alterar_cliente():
 # Exclui um cliente, exceto se ele possuir imóveis.
 
 def excluir_cliente():
-    c = buscar_cliente_por_id(ler_telefone("Telefone do cliente (ID): "))
+    c = buscar_cliente_por_id(ler_cpf("CPF do cliente (ID): "))
     if c is None:
         print("Cliente não encontrado.")
         return

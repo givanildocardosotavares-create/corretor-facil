@@ -14,7 +14,7 @@ Todo o código gerado com apoio da IA foi testado no terminal e revisado pelos i
 
 **Prompt:** "Proponha a modelagem de um sistema em Python para um corretor autônomo de imóveis: duas entidades com seus campos, de 5 a 7 regras de negócio coerentes e a divisão do código em módulos. Os dados devem ficar apenas em listas, sem arquivos ou banco de dados."
 **Objetivo:** Definir o escopo do sistema dentro das restrições do enunciado.
-**Resultado:** Entidades Clientes e Imóveis, regras de negócio (telefone único, só proprietário possui imóvel, imóvel vendido não pode ser alterado, cliente com imóvel não pode ser excluído) e a estrutura app.py, clientes.py, imoveis.py, relatorios.py e utils.py.
+**Resultado:** Entidades Clientes e Imóveis, regras de negócio (CPF como identificador único, só proprietário possui imóvel, imóvel vendido não pode ser alterado, cliente com imóvel não pode ser excluído) e a estrutura app.py, clientes.py, imoveis.py, relatorios.py e utils.py.
 
 ## Prompt 3: Geração do código dos módulos
 

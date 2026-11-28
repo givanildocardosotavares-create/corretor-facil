@@ -1,5 +1,9 @@
-from utils import ler_texto, ler_inteiro, ler_valor, ler_telefone, confirmar
+# Módulo de imóveis: CRUD e regras de negócio ligadas aos clientes.
+
+from utils import ler_texto, ler_inteiro, ler_valor, ler_cpf, confirmar
 from clientes import buscar_cliente_por_id
+
+# Lista em memória que guarda os imóveis e o contador de IDs.
 
 imoveis = []
 proximo_id = 1
@@ -7,17 +11,26 @@ TIPOS = ["casa", "apartamento", "terreno"]
 FINALIDADES = ["venda", "aluguel"]
 STATUS = ["disponível", "negociando", "vendido"]
 
+
+# Procura um imóvel pelo ID; devolve None se não existir.
+
 def buscar_imovel_por_id(id_imovel):
     for i in imoveis:
         if i["id"] == id_imovel:
             return i
     return None
 
+
+# Verifica se o cliente (CPF) é proprietário de algum imóvel.
+
 def cliente_tem_imoveis(id_cliente):
     for i in imoveis:
         if i["id_proprietario"] == id_cliente:
             return True
     return False
+
+
+# Mostra uma lista numerada e devolve a opção escolhida.
 
 def escolher_opcao(titulo, opcoes):
     for n, o in enumerate(opcoes, 1):
@@ -28,6 +41,9 @@ def escolher_opcao(titulo, opcoes):
             return opcoes[op - 1]
         print("Opção inválida.")
 
+
+# Imprime os dados de um imóvel em uma linha, com o nome do proprietário.
+
 def mostrar_imovel(i):
     dono = buscar_cliente_por_id(i["id_proprietario"])
     nome = dono["nome"] if dono else "?"
@@ -35,10 +51,13 @@ def mostrar_imovel(i):
           f"R$ {i['valor']:.2f} | {i['finalidade']} | {i['status']} | "
           f"Proprietário: {nome}")
 
+
+# Cadastra um imóvel; só clientes do tipo proprietário podem ter imóveis.
+
 def cadastrar_imovel():
     global proximo_id
     print("\n--- Cadastrar imóvel ---")
-    dono = buscar_cliente_por_id(ler_telefone("Telefone do proprietário: "))
+    dono = buscar_cliente_por_id(ler_cpf("CPF do proprietário (ID): "))
     if dono is None:
         print("Proprietário não encontrado. Cadastre o cliente primeiro.")
         return
@@ -55,6 +74,9 @@ def cadastrar_imovel():
     print(f"Imóvel cadastrado com ID {proximo_id}.")
     proximo_id += 1
 
+
+# Lista todos os imóveis cadastrados.
+
 def listar_imoveis():
     print("\n--- Lista de imóveis ---")
     if not imoveis:
@@ -63,12 +85,18 @@ def listar_imoveis():
     for i in imoveis:
         mostrar_imovel(i)
 
+
+# Consulta um imóvel pelo ID.
+
 def consultar_imovel():
     i = buscar_imovel_por_id(ler_inteiro("ID do imóvel: "))
     if i is None:
         print("Imóvel não encontrado.")
     else:
         mostrar_imovel(i)
+
+
+# Altera endereço, valor e status; imóvel vendido não pode ser alterado.
 
 def alterar_imovel():
     i = buscar_imovel_por_id(ler_inteiro("ID do imóvel: "))
@@ -86,6 +114,9 @@ def alterar_imovel():
         i["status"] = escolher_opcao("Status: ", STATUS)
     print("Imóvel alterado.")
 
+
+# Exclui um imóvel após confirmação.
+
 def excluir_imovel():
     i = buscar_imovel_por_id(ler_inteiro("ID do imóvel: "))
     if i is None:
@@ -94,6 +125,9 @@ def excluir_imovel():
     if confirmar(f"Excluir o imóvel {i['endereco']}?"):
         imoveis.remove(i)
         print("Imóvel excluído.")
+
+
+# Menu do módulo de imóveis.
 
 def menu_imoveis():
     while True:
