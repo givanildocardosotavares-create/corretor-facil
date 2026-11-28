@@ -4,7 +4,7 @@ Sistema de gerenciamento para corretor autônomo de imóveis, feito em Python e 
 
 ## Autores
 - Givanildo Cardoso Tavares
-- Breno Ferraz
+- Breno Victor Duarte Ferraz
 
 ## Objetivo
 Ajudar um corretor autônomo a organizar seus clientes e seus imóveis, com cadastro, consulta, alteração e exclusão (CRUD) e relatórios simples.
