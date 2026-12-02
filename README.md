@@ -50,6 +50,10 @@ Os dados ficam apenas em memória (listas Python) e são perdidos ao encerrar o 
 
 Utilizamos o **Claude** (Anthropic) como ferramenta de apoio no desenvolvimento: para definir o tema e a estrutura do projeto, gerar o código base dos módulos, orientar o uso de Git e GitHub (branches, commits e Pull Requests) e corrigir erros durante os testes. Todo o código foi testado no terminal e revisado pelos integrantes do grupo, que sabem explicar seu funcionamento. Os prompts usados estão em `PROMPTS_IA.md`.
 
+## Vídeo explicativo
+
+https://youtu.be/bskL4Lqbdzs
+
 ## Desenvolvimento colaborativo
 
 O projeto foi feito com branches por funcionalidade, commits e Pull Requests no GitHub.
